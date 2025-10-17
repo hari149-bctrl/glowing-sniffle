@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brainy Voyage</title>
+  <link rel="shortcut icon" href="/images/logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/user-dashboard.css">
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="topBar">
+        <div class="topBarLeft">
+            <img src="/images/logo.png" class="topImages" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+            <p class="hidden">Brainy Voyage</p>
+        </div>
+        
+        <div class="worldLogoContainer">
+            <nav class="centerNav">
+                <a href="/" class="dashboardNav active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span class="hidden">Dashboard</span>
+                </a>
+                <a href="/" class="homeNav">
+                    <i class="fas fa-home"></i>
+                    <span class="hidden">Home</span>
+                </a>
+                <a href="/" class="messagesNav">
+                    <i class="fas fa-message"></i>
+                    <span class="hidden">Messages</span>
+                </a>
+                <a href="/" class="upgradeNav">
+                    <i class="fas fa-rocket"></i>
+                    <span class="hidden">Upgrade</span>
+                </a>
+                <a href="/" class="billingNav">
+                    <i class="fas fa-credit-card"></i>
+                    <span class="hidden">Billing</span>
+                </a>
+                <a href="/" class="supportNav">
+                    <i class="fas fa-headset"></i>
+                    <span class="hidden">Support</span>
+                </a>
+                <a href="/" class="settingsNav">
+                    <i class="fas fa-cog"></i>
+                    <span class="hidden">Settings</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="topBarRight">
+            <button class="fbloginBtn">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                <span class="hidden">Login to FB</span>
+            </button>
+            <button class="fblogoutBtn hidden">
+                <i class="fas fa-sign-out-alt"></i>
+                <span class="hidden">Logout</span>
+            </button>
+            <img id="user-pic" src="../images/facebook.png" class="topImages" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255, 255, 255, 0.2);">
+        </div>
+    </div>
+    <!-- Top bar ended here -->
+
+    <main>
+        <div class="mainContainer">
+
+            <!-- Notification Container -->
+            <div class="notificationContainer hidden">
+                <p class="notificationText">This is a notification message.</p>
+                <button class="closeBtn" title="Close Notification">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <!-- Notification container closed here -->
+
+            <!-- Main container 2nd container -->
+            <div class="leftContainer">
+                <div class="left-top">
+                    <!-- <div class="headers">
+                        <p>Facebook pages - </p>
+                    </div> -->
+                    <div class="pagesInfoMainContainer">
+                        
+                        <div class="pageData profile-stats">
+                            <!-- Dropdown for account selection -->
+                            
+                            
+                            <div class="noPagesFound hidden">
+                                <div style="text-align: center; padding: 2rem; background: #f8f9fa; border-radius: 8px;">
+                                    <h3 style="color: #dc3545;">No Facebook Pages Found</h3>
+                                    <p>You need to have at least one Facebook Page connected to your account.</p>
+                                    <div style="margin-top: 1rem;">
+                                        <button onclick="window.open('https://www.facebook.com/pages/create/', '_blank')" 
+                                                style="background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 5px; margin-right: 10px;">
+                                            Create Facebook Page
+                                        </button>
+                                        <button onclick="facebookLogout()" 
+                                                style="background: #6c757d; color: white; border: none; padding: 10px 20px; border-radius: 5px;">
+                                            Logout
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            
+                            <div class="DropDownConatiner hidden">
+                                <div class="account-selector">
+                                    <i class="fab fa-facebook-f"></i>
+                                    <select id="pageDropdown" class="account-dropdown">
+                                        <option value="">Select Facebook Page</option>
+                                    </select>
+                                </div>
+    
+                                <!-- Pages container where the page cards will be populated -->
+                                <div class="matchingInstaPagesContainer">
+                                    <i class="fab fa-instagram"></i>
+                                    <p class="instaAccount">Linked Insta Account</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <!-- Main container 2nd container closed here -->
+
+            <!-- Create a div which contains 2 divs one with 70% width and one with 30% displaying side by side-->
+            <div class="toggleOptionsMainContainer">
+                <div class="sixtyDivContainer">
+                    <div class="toggleMainContainer">
+                        <button class="toggleOption" id="autoLikeBtn">
+                            Auto DM
+                            <hr>
+                            <div class="dot ok"></div>
+                            <!-- <i class="fas fa-question-circle"></i> -->
+                        </button>
+                        <button class="toggleOption" id="autoCommentBtn">
+                            Comment reply
+                            <hr>
+                            <div class="dot no"></div>
+                        </button>
+                        <button class="toggleOption" id="autoFollowBtn">
+                            Ask Follow
+                            <hr>
+                            <div class="dot blink"></div>
+                        </button>
+                        <button class="toggleOption" id="autoUnfollowBtn">
+                            Comment hide
+                            <hr>
+                            <div class="dot hidden"></div>
+                            <i class="fas fa-gem premiumIcon"></i>
+                        </button>
+                        <button class="toggleOption" id="autoUnfollowBtn">
+                            Message Automation
+                            <hr>
+                            <div class="dot"></div>
+                        </button>
+                        <button class="toggleOption" id="autoUnfollowBtn">
+                            Deleting spam comments
+                            <hr>
+                            <div class="dot"></div>
+                        </button>
+                        <button class="toggleOption" id="autoUnfollowBtn">
+                            Data backup
+                            <hr>
+                            <div class="dot"></div>
+                        </button>
+                        <button class="toggleOption" id="autoUnfollowBtn">
+                            Custom chat label
+                            <hr>
+                            <div class="dot"></div>
+                        </button>
+                        <button class="toggleOption" id="autoUnfollowBtn">
+                            Spam filter
+                            <hr>
+                            <div class="dot"></div>
+                        </button>
+                        <button class="toggleOption" id="autoUnfollowBtn">
+                            Action buttons
+                            <hr>
+                            <div class="dot"></div>
+                        </button>
+                    </div>
+
+                    <div class="overviewMainContainer">
+                        <!-- <div class="overViewHeadingContainer">   
+                            <h2 class="overviewHeader">Overview</h2>
+                            <p class="overviewSubHeader">Your account's recent activity</p>
+                        </div> -->
+
+                        <div class="anotherShitContainer">
+                            <div class="statsContainer">
+                                <div class="statBox">
+                                    <p class="statNumber">0</p>
+                                    <p class="statLabel">Messages Sent</p>
+                                </div>
+                            </div>
+                            <div class="statsContainer">
+                                <div class="statBox">
+                                    <p class="statNumber">0</p>
+                                    <p class="statLabel">New Followers</p>
+                                </div>
+                            </div>
+                            <div class="statsContainer">
+                                <div class="statBox">
+                                    <p class="statNumber">0</p>
+                                    <p class="statLabel">New Likes</p>
+                                </div>
+                            </div>
+                            <div class="statsContainer">
+                                <div class="statBox">
+                                    <p class="statNumber">0</p>
+                                    <p class="statLabel">Reply Sent</p>
+                                </div>
+                            </div>
+                            <div class="statsContainer">
+                                <div class="statBox">
+                                    <p class="statNumber">0</p>
+                                    <p class="statLabel">Auto DMs sent</p>
+                                </div>
+                            </div>
+                        </div>
+                    
+                    </div>
+
+
+                </div>
+
+                <div class="thirtyDivContainer">
+                    <div class="profileContainer">
+    
+                        <div class="imageAndUserType">
+                            <img id="rightContainerLogo" src="/images/logo.png" class="profileImage" alt="Profile Image">
+                            <div class="userTypeMainContainer">
+                                <p id="userName" class="profileName">User Name</p>
+                                <div class="planContainer">
+                                    <div class="userPlan">
+                                        <!-- <i class="fas fa-gem"></i> -->
+                                        <p class="planType">Free Plan</p>
+                                        
+                                    </div>
+                                    <button class="upgradeBtn">Upgrade
+                                        <i class="fas fa-rocket"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+    
+                        <div class="instagramAccountData">
+                            <div class="accountData">
+                                <p class="dataLabel">Posts</p>
+                                <p class="dataValue posts">0</p>
+                            </div>
+                            <div class="accountData">
+                                <p class="dataLabel">Followers</p>
+                                <p class="dataValue followers">0</p>
+                            </div>
+                            <div class="accountData">
+                                <p class="dataLabel">Following</p>
+                                <p class="dataValue following">0</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contactDetails">
+                            <!-- <p class="emailContainer">
+                                <span>
+                                    <i class="fas fa-envelope"></i>
+                                </span>
+                                <span class="userEmail">Not available</span>
+                            </p>
+                            <p class="mobileContainer">
+                                <span>
+                                    <i class="fas fa-phone"></i>
+                                </span>
+                                <span class="userPhone">Not available</span>
+                            </p> -->
+                            <p class="websiteContainer">
+                                <span>
+                                    <i class="fas fa-globe"></i>
+                                </span>
+                                <span class="userWebsite">Website not available</span>
+                            </p>
+                        </div>
+    
+                    </div>
+
+                    <div class="updatesContainer">
+                        <h3 class="updatesHeader">Latest Updates</h3>
+                        <div class="updateItem">
+                            <p class="updateText">New feature: Auto DM launched!</p>
+                            <span class="updateDate">2024-10-01</span>
+                        </div>
+                    </div>
+                </div>
+
+                
+
+                
+            </div>
+
+            
+
+        </div>
+
+        <footer class="premium-footer">
+            <div class="footer-main">
+                <div class="footer-container">
+                    <!-- Brand Section -->
+                    <div class="footer-brand">
+                        <div class="brand-logo">
+                            <div class="logo-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="logo-text">
+                                <span class="logo-primary">InstaBot</span>
+                                <span class="logo-subtitle">by BrainyVoyage</span>
+                            </div>
+                        </div>
+                        <p class="brand-description">
+                            Enterprise-grade Instagram automation platform powered by AI. 
+                            Scale your social presence with intelligent automation.
+                        </p>
+                        <div class="newsletter">
+                            <h4>Stay Updated</h4>
+                            <div class="newsletter-form">
+                                <input type="email" placeholder="Enter your email" class="newsletter-input">
+                                <button class="newsletter-btn">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Links -->
+                    <div class="footer-column">
+                        <h3 class="column-title">Product</h3>
+                        <ul class="footer-links">
+                            <li><a href="/features"><i class="fas fa-star"></i>Features</a></li>
+                            <li><a href="/pricing"><i class="fas fa-tag"></i>Pricing</a></li>
+                            <li><a href="/enterprise"><i class="fas fa-building"></i>Enterprise</a></li>
+                            <li><a href="/api"><i class="fas fa-code"></i>API</a></li>
+                            <li><a href="/integrations"><i class="fas fa-plug"></i>Integrations</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Resources -->
+                    <div class="footer-column">
+                        <h3 class="column-title">Resources</h3>
+                        <ul class="footer-links">
+                            <li><a href="/documentation"><i class="fas fa-book"></i>Documentation</a></li>
+                            <li><a href="/tutorials"><i class="fas fa-video"></i>Tutorials</a></li>
+                            <li><a href="/blog"><i class="fas fa-blog"></i>Blog</a></li>
+                            <li><a href="/community"><i class="fas fa-users"></i>Community</a></li>
+                            <li><a href="/webinars"><i class="fas fa-chalkboard"></i>Webinars</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Support -->
+                    <div class="footer-column">
+                        <h3 class="column-title">Support</h3>
+                        <ul class="footer-links">
+                            <li><a href="/help"><i class="fas fa-life-ring"></i>Help Center</a></li>
+                            <li><a href="/contact"><i class="fas fa-headset"></i>Contact Support</a></li>
+                            <li><a href="/status"><i class="fas fa-server"></i>System Status</a></li>
+                            <li><a href="/changelog"><i class="fas fa-list-alt"></i>Changelog</a></li>
+                            <li><a href="/roadmap"><i class="fas fa-map"></i>Roadmap</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Company -->
+                    <div class="footer-column">
+                        <h3 class="column-title">Company</h3>
+                        <ul class="footer-links">
+                            <li><a href="/about"><i class="fas fa-building"></i>About Us</a></li>
+                            <li><a href="/careers"><i class="fas fa-briefcase"></i>Careers</a></li>
+                            <li><a href="/partners"><i class="fas fa-handshake"></i>Partners</a></li>
+                            <li><a href="/press"><i class="fas fa-newspaper"></i>Press</a></li>
+                            <li><a href="/contact"><i class="fas fa-envelope"></i>Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="trust-badges">
+                    <div class="badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>GDPR Compliant</span>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-lock"></i>
+                        <span>Bank-Level Security</span>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-bolt"></i>
+                        <span>99.9% Uptime</span>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-user-check"></i>
+                        <span>24/7 Support</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-container">
+                    <div class="copyright">
+                        <p>&copy; 2024 BrainyVoyage Technologies. All rights reserved.</p>
+                    </div>
+                    
+                    <div class="legal-links">
+                        <a href="/privacy">Privacy Policy</a>
+                        <a href="/terms">Terms of Service</a>
+                        <a href="/cookies">Cookie Policy</a>
+                        <a href="/security">Security</a>
+                        <a href="/compliance">Compliance</a>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-product-hunt"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="/js/utils.js"></script>
+    <script src="/js/user-dashboard.js"></script>
+</body>
+</html>
